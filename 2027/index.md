@@ -15,6 +15,10 @@ title: "Creative Learning Conference Japan 2027"
 date_badge: "2027.1.23 SAT"
 theme_en: "Why Creative Learning?"
 theme_ja: "どうして創造的な学びか?"
+# SNSでシェアしたときに表示される画像(1200×630)と、その説明文です。
+# 画像の元データは design/og.svg です(作り直し方は README.md)。
+og_image: "/2027/assets/og.png"
+og_image_alt: "CLCのロゴと「Creative Learning Conference Japan 2027」「Why Creative Learning? どうして創造的な学びか?」「2027.1.23 SAT」の文字"
 lead: "学校・地域・大学・NPO・企業で「つくることを通した学び」に取り組む人が集まり、1日かけて語り合い、手を動かすカンファレンスです。"
 
 # --- 動画 ---
@@ -22,8 +26,8 @@ lead: "学校・地域・大学・NPO・企業で「つくることを通した�
 # YouTubeが空欄 "" のときは、video_file の動画ファイルを再生します。
 # どちらも空欄のあいだは「準備中」と表示されます。
 video_youtube_id: ""
-video_file: "/assets/video/chair-message.mp4"
-video_poster: "/assets/video/chair-message-poster.jpg"
+video_file: "/2027/assets/video/chair-message.mp4"
+video_poster: "/2027/assets/video/chair-message-poster.jpg"
 video_title: "実行委員長からのメッセージ"
 video_caption: ""
 

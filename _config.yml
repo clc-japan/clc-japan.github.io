@@ -6,3 +6,5 @@ exclude:
   - README.md
   - CONTRIBUTING.md
   - .github
+  - design
+url: https://clc-japan.github.io

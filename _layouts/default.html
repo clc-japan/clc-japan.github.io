@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- ページのデザイン(見た目)です。文章の修正は index.md で行ってください。 -->
+<!-- ページのデザイン(見た目)です。文章の修正は 2027/index.md で行ってください。 -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
@@ -9,6 +9,16 @@
 <meta property="og:title" content="{{ page.title | escape }}">
 <meta property="og:description" content="{{ page.theme_en | escape }} {{ page.theme_ja | escape }}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+{% if page.og_image and page.og_image != "" %}<meta property="og:image" content="{{ page.og_image | absolute_url }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ page.og_image_alt | escape }}">
+<meta name="twitter:card" content="summary_large_image">{% endif %}
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="48x48">
+<link rel="icon" href="{{ '/assets/icons/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
+<link rel="icon" href="{{ '/assets/icons/icon-192.png' | relative_url }}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{{ '/assets/icons/apple-touch-icon.png' | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
@@ -210,7 +220,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
     <span>{{ page.organizer | escape }}</span>
     <span class="footer-links">
       {% if page.contact_url and page.contact_url != "" %}<a href="{{ page.contact_url | escape }}" target="_blank" rel="noopener">お問い合わせフォーム</a>{% endif %}
-      <a href="{{ '/privacy.html' | relative_url }}" target="_blank" rel="noopener">プライバシーポリシー</a>
+      <a href="{{ '/2027/privacy.html' | relative_url }}" target="_blank" rel="noopener">プライバシーポリシー</a>
     </span>
   </div>
 </footer>
