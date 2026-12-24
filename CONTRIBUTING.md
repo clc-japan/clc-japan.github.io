@@ -4,7 +4,7 @@ CLCJ 2027 の告知ページは、どなたでもブラウザだけで修正を�
 
 ## 全体の流れ
 
-1. `index.md` を書き換えて「修正の提案(プルリクエスト)」を出す
+1. `2027/index.md` を書き換えて「修正の提案(プルリクエスト)」を出す
 2. コミュニティチームの担当者が内容を確認して「OK(マージ)」する
 3. 数分後、公開ページに自動で反映される
 
@@ -19,7 +19,7 @@ CLCJ 2027 の告知ページは、どなたでもブラウザだけで修正を�
 
 ## 2. 修正を提案する
 
-1. リポジトリのページを開き、ファイル一覧から **`index.md`** をクリックします。
+1. リポジトリのページを開き、ファイル一覧から **`2027`** フォルダを開き、**`index.md`** をクリックします。
 2. 右上の **鉛筆アイコン(Edit this file)** を押します。
    - 編集権限がない方は「Fork this repository」と出ることがあります。そのまま押して進めてください(自分用のコピーが自動で作られます)。
 3. 直したい文字を書き換えます。
@@ -35,7 +35,7 @@ CLCJ 2027 の告知ページは、どなたでもブラウザだけで修正を�
 
 ## 3. 書き方のルール(ここだけ守ってください)
 
-`index.md` の上半分(`---` で挟まれた部分)は、項目と文字の組み合わせになっています。
+`2027/index.md` の上半分(`---` で挟まれた部分)は、項目と文字の組み合わせになっています。
 
 ```yaml
 venue: "慶應義塾大学 羽田キャンパス"
@@ -73,11 +73,11 @@ YouTube に「限定公開」でアップロードします。共有URLが `http
 video_youtube_id: "AbCdEf12345"
 ```
 
-YouTubeを使わない場合は、動画ファイル(mp4、数MB程度)を `assets/video/` に置き、`video_file:` にそのパスを書きます。`video_youtube_id:` に値が入っているときは、YouTubeのほうが優先されます。
+YouTubeを使わない場合は、動画ファイル(mp4、数MB程度)を `2027/assets/video/` に置き、`video_file:` にそのパスを書きます。`video_youtube_id:` に値が入っているときは、YouTubeのほうが優先されます。
 
 ```yaml
-video_file: "/assets/video/chair-message.mp4"
-video_poster: "/assets/video/chair-message-poster.jpg"
+video_file: "/2027/assets/video/chair-message.mp4"
+video_poster: "/2027/assets/video/chair-message-poster.jpg"
 ```
 
 ### プログラムの行を追加・変更する

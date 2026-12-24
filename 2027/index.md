@@ -22,8 +22,8 @@ lead: "学校・地域・大学・NPO・企業で「つくることを通した�
 # YouTubeが空欄 "" のときは、video_file の動画ファイルを再生します。
 # どちらも空欄のあいだは「準備中」と表示されます。
 video_youtube_id: ""
-video_file: "/assets/video/chair-message.mp4"
-video_poster: "/assets/video/chair-message-poster.jpg"
+video_file: "/2027/assets/video/chair-message.mp4"
+video_poster: "/2027/assets/video/chair-message-poster.jpg"
 video_title: "実行委員長からのメッセージ"
 video_caption: ""
 
