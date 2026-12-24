@@ -1,0 +1,38 @@
+# サイトをビルドして GitHub Pages に公開します。
+# ・プルリクエストのとき:ビルドとチェックだけを行います(原稿の書き方の誤りをマージ前に見つけます)。
+# ・main に反映されたとき:ビルドして公開します。
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # npm run build(astro check → astro build)を実行し、dist/ を公開用にまとめます。
+      - uses: withastro/action@v6
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
