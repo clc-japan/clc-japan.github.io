@@ -15,5 +15,6 @@ Creative Learning Conference Japan の告知ページです。GitHub Pages で�
 | `2027/privacy.md` | プライバシーポリシーの本文(告知ページ下部のリンクから表示) |
 | `_layouts/page.html` | プライバシーポリシーなど文章だけのページのデザイン |
 | `index.html` | サイトのトップから 2027年版への転送 |
+| `favicon.ico`、`assets/icons/` | ファビコン(各年のページで共通) |
 | `_config.yml` | サイト全体の設定(通常は触りません) |
 | `CONTRIBUTING.md` | 編集手順書 |
