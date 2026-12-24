@@ -16,5 +16,19 @@ Creative Learning Conference Japan の告知ページです。GitHub Pages で�
 | `_layouts/page.html` | プライバシーポリシーなど文章だけのページのデザイン |
 | `index.html` | サイトのトップから 2027年版への転送 |
 | `favicon.ico`、`assets/icons/` | ファビコン(各年のページで共通) |
+| `2027/assets/og.png` | SNSでシェアしたときの画像(OGP画像) |
+| `design/` | OGP画像の元データ `og.svg` とロゴ(公開はされません) |
 | `_config.yml` | サイト全体の設定(通常は触りません) |
 | `CONTRIBUTING.md` | 編集手順書 |
+
+## OGP画像の作り直し方
+
+`design/og.svg` を直してから、PNG を書き出します(PNG を直接編集しないでください)。書体は Google Fonts から読み込むので、ネットにつないだ状態で実行します。
+
+```sh
+cd design
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+  --window-size=1200,630 --virtual-time-budget=8000 --screenshot=../2027/assets/og.png og.svg
+```
+
+文言を変えたときは、`2027/index.md` の `og_image_alt` もあわせて直してください。
