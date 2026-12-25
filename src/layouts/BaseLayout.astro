@@ -1,0 +1,81 @@
+---
+// 全ページ共通の <html> と <head> です。
+// title・description は必須。canonical・OGP・構造化データもここで出力します。
+import '@/styles/global.css';
+import { SITE, ICONS, APPLE_TOUCH_ICON } from '@/consts';
+
+interface Props {
+  /** <title> に入る文字 */
+  title: string;
+  /** 検索結果に出る説明文 */
+  description: string;
+  /** OGP のタイトル(省略時は title) */
+  ogTitle?: string;
+  /** OGP の説明文(省略時は description) */
+  ogDescription?: string;
+  /** OGP 画像のサイト内パス(1200×630) */
+  ogImage?: string;
+  ogImageAlt?: string;
+  /** IBM Plex Mono を読み込むか */
+  mono?: boolean;
+  /** 構造化データ(JSON-LD) */
+  jsonLd?: Record<string, unknown>;
+  /** 検索エンジンに載せないページ */
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  ogTitle = title,
+  ogDescription = description,
+  ogImage = '',
+  ogImageAlt = '',
+  mono = false,
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+// </script> で閉じられないよう < をエスケープして埋め込みます。
+const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : '';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImageUrl = ogImage ? new URL(ogImage, Astro.site).href : '';
+const families = ['Zen+Kaku+Gothic+New:wght@400;700;900', ...(mono ? ['IBM+Plex+Mono:wght@500'] : [])];
+const fontsHref = `https://fonts.googleapis.com/css2?${families.map((f) => `family=${f}`).join('&')}&display=swap`;
+---
+<!doctype html>
+<html lang={SITE.lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex">}
+{!noindex && <link rel="canonical" href={canonical}>}
+<link rel="sitemap" href="/sitemap-index.xml">
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={ogDescription}>
+<meta property="og:type" content="website">
+<meta property="og:url" content={canonical}>
+<meta property="og:site_name" content={SITE.name}>
+<meta property="og:locale" content={SITE.locale}>
+{ogImageUrl && (
+  <>
+    <meta property="og:image" content={ogImageUrl}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content={ogImageAlt}>
+    <meta name="twitter:card" content="summary_large_image">
+  </>
+)}
+{ICONS.map((icon) => <link rel="icon" {...icon}>)}
+<link rel="apple-touch-icon" href={APPLE_TOUCH_ICON}>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href={fontsHref} rel="stylesheet">
+{jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
+</head>
+<body>
+<slot />
+</body>
+</html>

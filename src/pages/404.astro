@@ -1,0 +1,21 @@
+---
+// 見つからないページ(GitHub Pages は 404.html を表示します)
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/consts';
+
+const latest = `/${SITE.latestYear}/`;
+---
+<BaseLayout title={`ページが見つかりません|${SITE.name}`} description="お探しのページは見つかりませんでした。" noindex>
+  <main class="wrap">
+    <h1>ページが見つかりません</h1>
+    <p>URLが変わったか、ページが削除された可能性があります。</p>
+    <p><a href={latest}>{SITE.name} {SITE.latestYear} の告知ページへ</a></p>
+  </main>
+</BaseLayout>
+
+<style>
+:global(body){line-height:1.9}
+.wrap{max-width:760px;margin:0 auto;padding:96px 24px}
+h1{font-size:clamp(28px,5vw,40px);font-weight:900;line-height:1.3;margin:0 0 16px}
+p{margin:0 0 16px}
+</style>

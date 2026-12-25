@@ -1,0 +1,20 @@
+---
+// /<年>/privacy.html のプライバシーポリシー。src/content/<年>/privacy.md から作ります。
+import { getCollection, getEntry, render } from 'astro:content';
+import PageLayout from '@/layouts/PageLayout.astro';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('privacy');
+  return Promise.all(
+    pages.map(async (page) => {
+      const event = await getEntry('events', page.id);
+      if (!event) throw new Error(`src/content/${page.id}/index.md がありません`);
+      return { params: { year: page.id }, props: { page, event } };
+    }),
+  );
+}
+
+const { page, event } = Astro.props;
+const { Content } = await render(page);
+---
+<PageLayout event={event} {...page.data}><Content /></PageLayout>

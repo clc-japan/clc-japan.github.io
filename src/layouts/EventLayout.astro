@@ -1,0 +1,292 @@
+---
+// 告知ページのデザイン(見た目)です。文章の修正は src/content/<年>/index.md で行ってください。
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/consts';
+
+interface Props {
+  event: CollectionEntry<'events'>;
+}
+
+const { event } = Astro.props;
+const year = event.id;
+const e = event.data;
+
+const pad2 = (n: number) => String(n).padStart(2, '0');
+const letter = (i: number) => String.fromCharCode(65 + i); // 0 → A
+
+const pageUrl = new URL(`/${year}/`, Astro.site).href;
+const siteUrl = new URL('/', Astro.site).href;
+const organizerRef = { '@id': `${siteUrl}#organization` };
+
+// 構造化データ(JSON-LD)。値はすべて原稿から取ります。
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': organizerRef['@id'],
+      name: e.organizer,
+      url: siteUrl,
+      logo: new URL('/assets/icons/icon-192.png', Astro.site).href,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}#website`,
+      name: SITE.name,
+      url: siteUrl,
+      inLanguage: SITE.lang,
+      publisher: organizerRef,
+    },
+    {
+      '@type': 'Event',
+      '@id': `${pageUrl}#event`,
+      name: e.title,
+      description: e.lead,
+      url: pageUrl,
+      startDate: e.start_date,
+      endDate: e.end_date,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      inLanguage: SITE.lang,
+      ...(e.og_image && { image: [new URL(e.og_image, Astro.site).href] }),
+      location: {
+        '@type': 'Place',
+        name: e.venue,
+        address: { '@type': 'PostalAddress', streetAddress: e.access, addressCountry: 'JP' },
+        ...(e.map_url && { hasMap: e.map_url }),
+      },
+      organizer: organizerRef,
+      ...(e.apply_url && {
+        offers: { '@type': 'Offer', url: e.apply_url, priceCurrency: 'JPY', description: e.fee },
+      }),
+    },
+  ],
+};
+---
+<BaseLayout
+  title={e.title}
+  description={e.lead}
+  ogDescription={`${e.theme_en} ${e.theme_ja}`}
+  ogImage={e.og_image}
+  ogImageAlt={e.og_image_alt}
+  mono
+  jsonLd={jsonLd}
+>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badges">
+      <span class="badge dark mono">{e.date_badge}</span>
+    </div>
+    <h1>{e.title}</h1>
+    <p class="theme">{e.theme_en}<br><span>{e.theme_ja}</span></p>
+    <p class="lead">{e.lead}</p>
+    <div class="row">
+      <a class="btn" href="#apply">参加を申し込む</a>
+      <span>{e.venue}/定員 {e.capacity}</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section>
+    <h2>{e.video_title}</h2>
+    <div class="video">
+      {e.video_youtube_id ? (
+        <iframe src={`https://www.youtube-nocookie.com/embed/${encodeURIComponent(e.video_youtube_id)}`} title={e.video_title} allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      ) : e.video_file ? (
+        <video controls playsinline preload="none" poster={e.video_poster || undefined} aria-label={e.video_title}>
+          <source src={e.video_file} type="video/mp4">
+        </video>
+      ) : (
+        <div class="soon">動画は準備中です</div>
+      )}
+    </div>
+    {e.video_caption && <p class="note">{e.video_caption}</p>}
+  </section>
+
+  <section>
+    <h2>このカンファレンスについて</h2>
+    <div class="pillars">
+      {e.about.map((a, i) => (
+        <article class="pillar">
+          <span class="mono">{pad2(i + 1)}</span>
+          <h3>{a.heading}</h3>
+          {a.paragraphs.map((para) => <p>{para}</p>)}
+        </article>
+      ))}
+    </div>
+    <div><button type="button" class="more" id="open-full" aria-haspopup="dialog">開催趣旨の全文を読む</button></div>
+  </section>
+
+  <dialog id="full" aria-labelledby="full-title">
+    <div class="dialog-head">
+      <h2 id="full-title">開催趣旨・背景(全文)</h2>
+      <button type="button" class="close" id="close-full" aria-label="閉じる">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="dialog-body"><slot /></div>
+  </dialog>
+
+  <section>
+    <h2>大切にしていること</h2>
+    <div class="cards">
+      {e.values.map((v, i) => (
+        <div class="card">
+          <span class="mono">{pad2(i + 1)}</span>
+          <h3>{v.title}</h3>
+          <p>{v.text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section>
+    <h2>開催概要</h2>
+    <dl>
+      <dt>日時</dt><dd>{e.datetime}</dd>
+      <dt>会場</dt><dd>{e.venue}<br><span class="note">{e.access}{e.map_url && <>{' '}<a href={e.map_url} target="_blank" rel="noopener">地図を開く(Googleマップ)</a></>}</span></dd>
+      <dt>定員</dt><dd>{e.capacity}</dd>
+      <dt>参加費</dt><dd>{e.fee}<br><span class="note">{e.fee_note}</span></dd>
+      <dt>懇親会</dt><dd>{e.party}</dd>
+      <dt>記録</dt><dd>{e.record}</dd>
+      <dt>主催</dt><dd>{e.organizer}</dd>
+    </dl>
+  </section>
+
+  <section>
+    <div class="row" style="align-items:baseline;gap:12px">
+      <h2>プログラム</h2>
+      <span class="note">予定・内容は変更になる場合があります</span>
+    </div>
+    <ol class="program">
+      {e.program.map((p) => (
+        <li>
+          <span class="mono">{p.time}</span>
+          <div><strong>{p.title}</strong>{p.note && <small>{p.note}</small>}</div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section>
+    <h2>分科会テーマ</h2>
+    <div class="tracks">
+      {e.tracks.map((t, i) => (
+        <div class="track"><span class="mono">{letter(i)}</span><span>{t}</span></div>
+      ))}
+    </div>
+  </section>
+
+  <section id="apply" class="apply">
+    <h2>参加のお申し込み</h2>
+    <ol>
+      <li>Peatixのイベントページからお申し込みください。参加費のお支払いもPeatix上で行えます。</li>
+      <li>先着順で受け付け、定員に達し次第締め切ります。</li>
+      <li>開催前に、詳細のご案内をお送りします。</li>
+    </ol>
+    <div class="row">
+      {e.apply_url ? (
+        <a class="btn light" href={e.apply_url} target="_blank" rel="noopener">Peatixで申し込む</a>
+      ) : (
+        <span class="btn light" aria-disabled="true">受付開始までお待ちください</span>
+      )}
+      <span class="note">キャンセルについて:{e.cancel}</span>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>{e.organizer}</span>
+    <span class="footer-links">
+      {e.contact_url && <a href={e.contact_url} target="_blank" rel="noopener">お問い合わせフォーム</a>}
+      <a href={`/${year}/privacy.html`} target="_blank" rel="noopener">プライバシーポリシー</a>
+    </span>
+  </div>
+</footer>
+
+</BaseLayout>
+
+<script>
+  // 「開催趣旨の全文を読む」ボタンでダイアログを開閉します。
+  const dlg = document.getElementById('full') as HTMLDialogElement | null;
+  const openBtn = document.getElementById('open-full');
+  const closeBtn = document.getElementById('close-full');
+  if (dlg && openBtn && closeBtn) {
+    openBtn.addEventListener('click', () => {
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open', '');
+    });
+    closeBtn.addEventListener('click', () => {
+      if (typeof dlg.close === 'function') dlg.close();
+      else dlg.removeAttribute('open');
+    });
+    dlg.addEventListener('click', (ev) => {
+      if (ev.target === dlg) dlg.close();
+    });
+  }
+</script>
+
+<style>
+:global(body){line-height:1.8}
+.mono{font-family:'IBM Plex Mono',monospace}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+h1,h2,h3,p{margin:0}
+h2{font-size:28px;font-weight:900}
+section{padding:40px 0;display:flex;flex-direction:column;gap:24px}
+.hero{background:var(--sand);padding:72px 0 64px}
+.hero .wrap{display:flex;flex-direction:column;gap:24px}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{font-size:13px;padding:3px 12px;border-radius:999px;border:1px solid var(--ink)}
+.badge.dark{background:var(--ink);color:#fff;letter-spacing:.08em}
+.hero h1{font-size:clamp(36px,6vw,64px);line-height:1.15;font-weight:900}
+.theme{font-size:clamp(20px,3vw,28px);font-weight:700;line-height:1.5}
+.theme span{color:var(--accent)}
+.lead{max-width:640px;font-size:17px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:12px 28px;border-radius:8px;font-weight:700;text-decoration:none;background:var(--accent);color:#fff}
+.btn:hover{background:var(--accent-dark);color:#fff}
+.btn.light{background:#fff;color:var(--ink)} .btn.light:hover{background:var(--sand);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.video{position:relative;width:100%;aspect-ratio:16/9;background:var(--ink);border-radius:12px;overflow:hidden}
+.video iframe,.video video{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--ink)}
+.video .soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#CFCCC5;font-size:15px}
+.note{font-size:14px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.card{background:var(--sand);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:8px}
+.card .mono{color:var(--accent);font-size:14px}
+.card h3{font-size:18px} .card p{font-size:15px}
+dl{margin:0;display:grid;grid-template-columns:minmax(88px,160px) minmax(0,1fr);border-top:1px solid var(--line)}
+dt,dd{margin:0;padding:16px 0;border-bottom:1px solid var(--line)} dt{font-weight:700}
+ol.program{list-style:none;margin:0;padding:0}
+ol.program li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid #E6E3DC}
+ol.program .mono{font-size:14px;padding-top:3px}
+ol.program small{display:block;font-size:15px;color:var(--muted)}
+.tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.track{border:1.5px solid var(--ink);border-radius:12px;padding:20px 24px;display:flex;gap:16px;align-items:baseline;font-weight:700}
+.track .mono{font-size:20px;color:var(--accent)}
+.apply{margin:24px 0 72px;padding:40px 32px;background:var(--ink);color:#fff;border-radius:16px}
+.apply ol{margin:0;padding-left:1.4em}
+.apply .note{color:#CFCCC5}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.pillar{border-top:3px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.pillar .mono{color:var(--accent);font-size:14px}
+.pillar h3{font-size:20px;line-height:1.5}
+.more{font:inherit;font-weight:700;color:var(--accent);background:none;border:1.5px solid var(--accent);border-radius:8px;min-height:44px;padding:10px 20px;cursor:pointer}
+.more:hover{background:var(--accent);color:#fff}
+dialog{width:min(760px,calc(100% - 32px));max-height:calc(100% - 48px);padding:0;border:0;border-radius:16px;color:var(--ink)}
+dialog::backdrop{background:rgba(27,27,31,.55)}
+.dialog-head{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;border-bottom:1px solid var(--line)}
+.dialog-head h2{font-size:20px}
+.close{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;border-radius:8px;background:var(--sand);color:var(--ink);cursor:pointer}
+.dialog-body{padding:24px;display:flex;flex-direction:column;gap:16px}
+/* 全文(Markdown から作られる部分)にはスコープ属性が付かないため :global で当てます */
+.dialog-body :global(p){margin:0;text-indent:1em}
+footer{border-top:1px solid var(--line);padding:32px 0 48px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted)}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+</style>

@@ -1,0 +1,21 @@
+/* 全ページ共通の色(デザイントークン)と基本の書式です。
+   ページごとの見た目は src/layouts/ の各レイアウトにあります。 */
+:root {
+  --ink: #1B1B1F;
+  --muted: #55524C;
+  --paper: #FFFFFF;
+  --sand: #F3F1EC;
+  --line: #D6D3CC;
+  --accent: #1E46B4;
+  --accent-dark: #142F7A;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+  font-size: 16px;
+}
+a { color: var(--accent) }
+a:hover { color: var(--accent-dark) }
