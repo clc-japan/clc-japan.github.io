@@ -105,13 +105,13 @@ program:
 # title がタイトル、summary が概要(どんなテーマで話すか)、speakers が話題提供者です。
 # 話題提供者が複数いるときは、name と affiliation の2行をセットで増やします。
 tracks:
-  - title: "Creative Learningと社会"
+  - title: "社会とCreative Learning"
     summary: "概要は調整中です。"
     speakers: []
   - title: "学校とCreative Learning"
     summary: "概要は調整中です。"
     speakers: []
-  - title: "地域に根ざすCreative Learning - その取り組みと課題"
+  - title: "地域とCreative Learning"
     summary: "子どもが好きなものをつくりながら学べる場所を、地域でどう続けていけるでしょうか。この分科会では、ファブラボ、プログラミング教室、CoderDojoの運営者が、日々の実践と課題を紹介します。つくる過程で生まれる学びを保護者とどう共有するか、活動をどう続けていくか。参加者のみなさんの経験や悩みも持ち寄りながら、地域でCreative Learningを実践する意義と工夫を話し合います。"
     speakers:
       - name: "渡辺ゆうか"
