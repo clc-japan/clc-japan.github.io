@@ -105,21 +105,21 @@ program:
 # title がタイトル、summary が概要(どんなテーマで話すか)、speakers が話題提供者です。
 # 話題提供者が複数いるときは、name と affiliation の2行をセットで増やします。
 tracks:
-  - title: "[分科会Aのタイトル]"
-    summary: "[分科会Aの概要。どんなテーマで話すかを120字ほどで書きます。]"
+  - title: "Creative Learningと社会"
+    summary: "概要は調整中です。"
+    speakers: []
+  - title: "学校とCreative Learning"
+    summary: "概要は調整中です。"
+    speakers: []
+  - title: "地域に根ざすCreative Learning - その取り組みと課題"
+    summary: "Creative Learningの実践は身近なところにもあります。今回はFabLab、プログラミング教室、CoderDojoの運営者がそれぞれの取り組みと課題の紹介をきっかけに参加者のみなさんともCreative Learningを地域で実践する意義や課題、工夫についてディスカッションの場にしたいと考えています。"
     speakers:
-      - name: "[話題提供者の名前]"
-        affiliation: "[所属]"
-  - title: "[分科会Bのタイトル]"
-    summary: "[分科会Bの概要。どんなテーマで話すかを120字ほどで書きます。]"
-    speakers:
-      - name: "[話題提供者の名前]"
-        affiliation: "[所属]"
-  - title: "[分科会Cのタイトル]"
-    summary: "[分科会Cの概要。どんなテーマで話すかを120字ほどで書きます。]"
-    speakers:
-      - name: "[話題提供者の名前]"
-        affiliation: "[所属]"
+      - name: "渡辺ゆうか"
+        affiliation: "ファブラボ鎌倉"
+      - name: "森舞"
+        affiliation: "アルスクール南千里校"
+      - name: "若林健一"
+        affiliation: "CoderDojo 奈良"
 
 # --- 申し込み(Peatix) ---
 # PeatixのイベントページのURLを入れます。
