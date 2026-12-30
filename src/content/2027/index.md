@@ -87,7 +87,7 @@ program:
     note: "ライトニングトーク"
   - time: "13:30–14:20"
     title: "分科会"
-    note: "4つのテーマに分かれて対話"
+    note: "3つのテーマに分かれて対話"
   - time: "14:30–15:30"
     title: "Why Creative Learning?"
     note: "グループディスカッション"
@@ -101,12 +101,25 @@ program:
     title: "懇親会"
     note: ""
 
-# --- 分科会テーマ ---
+# --- 分科会 ---
+# title がタイトル、summary が概要(どんなテーマで話すか)、speakers が話題提供者です。
+# 話題提供者が複数いるときは、name と affiliation の2行をセットで増やします。
 tracks:
-  - "Creative Learningと社会"
-  - "AI時代の創造的な学び"
-  - "学校とCreative Learning"
-  - "創造的な学びを支える地域・家庭・コミュニティ"
+  - title: "[分科会Aのタイトル]"
+    summary: "[分科会Aの概要。どんなテーマで話すかを120字ほどで書きます。]"
+    speakers:
+      - name: "[話題提供者の名前]"
+        affiliation: "[所属]"
+  - title: "[分科会Bのタイトル]"
+    summary: "[分科会Bの概要。どんなテーマで話すかを120字ほどで書きます。]"
+    speakers:
+      - name: "[話題提供者の名前]"
+        affiliation: "[所属]"
+  - title: "[分科会Cのタイトル]"
+    summary: "[分科会Cの概要。どんなテーマで話すかを120字ほどで書きます。]"
+    speakers:
+      - name: "[話題提供者の名前]"
+        affiliation: "[所属]"
 
 # --- 申し込み(Peatix) ---
 # PeatixのイベントページのURLを入れます。
