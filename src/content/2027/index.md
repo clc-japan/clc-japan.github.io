@@ -117,7 +117,7 @@ tracks:
       - name: "渡辺ゆうか"
         affiliation: "ファブラボ鎌倉"
       - name: "森舞"
-        affiliation: "アルスクール南千里校"
+        affiliation: "アルスクール大阪南千里校"
       - name: "若林健一"
         affiliation: "CoderDojo 奈良"
 
