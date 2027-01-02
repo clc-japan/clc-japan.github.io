@@ -87,7 +87,7 @@ program:
     note: "ライトニングトーク"
   - time: "13:30–14:20"
     title: "分科会"
-    note: "4つのテーマに分かれて対話"
+    note: "3つのテーマに分かれて対話"
   - time: "14:30–15:30"
     title: "Why Creative Learning?"
     note: "グループディスカッション"
@@ -101,12 +101,25 @@ program:
     title: "懇親会"
     note: ""
 
-# --- 分科会テーマ ---
+# --- 分科会 ---
+# title がタイトル、summary が概要(どんなテーマで話すか)、speakers が話題提供者です。
+# 話題提供者が複数いるときは、name と affiliation の2行をセットで増やします。
 tracks:
-  - "Creative Learningと社会"
-  - "AI時代の創造的な学び"
-  - "学校とCreative Learning"
-  - "創造的な学びを支える地域・家庭・コミュニティ"
+  - title: "社会とCreative Learning"
+    summary: "概要は調整中です。"
+    speakers: []
+  - title: "学校とCreative Learning"
+    summary: "概要は調整中です。"
+    speakers: []
+  - title: "地域とCreative Learning"
+    summary: "子どもが好きなものをつくりながら学べる場所を、地域でどう続けていけるでしょうか。この分科会では、ファブラボ、プログラミング教室、CoderDojoの運営者が、日々の実践と課題を紹介します。つくる過程で生まれる学びを保護者とどう共有するか、活動をどう続けていくか。参加者のみなさんの経験や悩みも持ち寄りながら、地域でCreative Learningを実践する意義と工夫を話し合います。"
+    speakers:
+      - name: "渡辺ゆうか"
+        affiliation: "ファブラボ鎌倉"
+      - name: "森舞"
+        affiliation: "アルスクール大阪南千里校"
+      - name: "若林健一"
+        affiliation: "CoderDojo 奈良"
 
 # --- 申し込み(Peatix) ---
 # PeatixのイベントページのURLを入れます。

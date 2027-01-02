@@ -67,8 +67,15 @@ const events = defineCollection({
       }),
     ),
 
-    // 分科会テーマ
-    tracks: z.array(z.string()),
+    // 分科会
+    tracks: z.array(
+      z.object({
+        title: z.string(),
+        summary: z.string(),
+        // 話題提供者。空 [] のあいだは「調整中」と表示します。
+        speakers: z.array(z.object({ name: z.string(), affiliation: z.string().default('') })).default([]),
+      }),
+    ),
 
     // 申し込み・お問い合わせ
     apply_url: optionalUrl,
